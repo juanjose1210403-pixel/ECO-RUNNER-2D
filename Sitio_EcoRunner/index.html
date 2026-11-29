@@ -1,0 +1,1243 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco-Runner 2D | Portafolio Oficial del Proyecto - UNAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1B4D24;
+      --green-main: #2E7D32;
+      --green-light: #66BB6A;
+      --green-mint: #E8F5E9;
+      --wood-dark: #5D4037;
+      --wood-main: #8D6E63;
+      --wood-light: #D7CCC8;
+      --parchment: #FDF8EC;
+      --bg-cream: #F5F8F4;
+      --text-dark: #1E2B20;
+      --text-muted: #4A5D4E;
+      --white: #FFFFFF;
+      --accent-gold: #FBC02D;
+      --shadow-card: 0 10px 25px rgba(27, 77, 36, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-main));
+      border-bottom: 4px solid var(--wood-dark);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand-badge {
+      background: var(--green-light);
+      color: var(--green-dark);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      border: 2px solid var(--white);
+    }
+
+    .brand-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.3rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.16);
+      color: #FFF59D;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--wood-main);
+      color: var(--white);
+      border: 2px solid var(--parchment);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(20, 61, 28, 0.88) 0%, rgba(46, 125, 50, 0.78) 55%, rgba(27, 77, 36, 0.92) 100%),
+        radial-gradient(circle at 80% 30%, #81C784 0%, #1B5E20 100%);
+      color: var(--white);
+      padding: 4.5rem 1.5rem 5rem;
+      border-bottom: 6px solid var(--wood-dark);
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #DCEDC8;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.7rem);
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    }
+
+    .hero h1 span {
+      color: #A5D6A7;
+    }
+
+    .hero-tagline {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFF59D;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #F1F8E9;
+      margin-bottom: 1.8rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #8BC34A, #558B2F);
+      color: var(--white);
+      border: 3px solid #DCEDC8;
+      box-shadow: 0 6px 0 #33691E;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #33691E;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      color: var(--green-dark);
+    }
+
+    /* Tarjeta HUD Hero */
+    .hero-card {
+      background: var(--parchment);
+      color: var(--text-dark);
+      border: 5px solid var(--wood-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .hero-card-header {
+      background: var(--wood-main);
+      color: var(--white);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-family: 'Fredoka', sans-serif;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      border: 2px solid var(--wood-dark);
+    }
+
+    .hud-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .hud-box {
+      background: var(--white);
+      border: 2px solid var(--wood-light);
+      border-radius: 12px;
+      padding: 0.9rem;
+      text-align: center;
+    }
+
+    .hud-box strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      color: var(--green-main);
+    }
+
+    .hud-box span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ================= SECCIONES GENERALES ================= */
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Tarjetas estilo tablero de madera */
+    .wood-panel {
+      background: var(--parchment);
+      border: 4px solid var(--wood-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .wood-panel h3 {
+      color: var(--wood-dark);
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ================= SOBRE EL VIDEOJUEGO ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .control-item {
+      background: var(--white);
+      border: 2px solid var(--wood-light);
+      border-radius: 10px;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .keycap {
+      background: #ECEFF1;
+      border: 2px solid #90A4AE;
+      border-bottom-width: 4px;
+      border-radius: 7px;
+      padding: 0.25rem 0.6rem;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #263238;
+      white-space: nowrap;
+    }
+
+    .powers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.6rem;
+    }
+
+    .power-badge {
+      background: var(--green-mint);
+      border: 2px solid var(--green-light);
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+
+    .power-badge strong {
+      color: var(--green-dark);
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .power-badge span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= NIVELES INTERACTIVOS ================= */
+    .levels-section {
+      background: var(--green-mint);
+      border-top: 3px solid #C8E6C9;
+      border-bottom: 3px solid #C8E6C9;
+    }
+
+    .level-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      border: 3px solid var(--wood-main);
+      color: var(--wood-dark);
+      padding: 0.65rem 1.3rem;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--green-main);
+      border-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+
+    .level-card {
+      background: var(--parchment);
+      border: 4px solid var(--wood-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .level-card.highlighted {
+      transform: translateY(-6px);
+      border-color: var(--green-main);
+      box-shadow: 0 14px 28px rgba(46, 125, 50, 0.25);
+    }
+
+    .level-banner {
+      padding: 1.4rem 1.2rem;
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      text-align: center;
+    }
+
+    .lvl-1 { background: linear-gradient(135deg, #43A047, #1B5E20); }
+    .lvl-2 { background: linear-gradient(135deg, #8D6E63, #4E342E); }
+    .lvl-3 { background: linear-gradient(135deg, #546E7A, #263238); }
+
+    .level-banner span {
+      display: inline-block;
+      background: rgba(0,0,0,0.28);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .level-body {
+      padding: 1.3rem;
+    }
+
+    .level-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.94rem;
+    }
+
+    .level-body li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--wood-light);
+      padding-bottom: 0.35rem;
+    }
+
+    /* ================= GALERÍA INTERACTIVA ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      background: var(--white);
+      border: 3px solid var(--wood-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .gallery-thumb {
+      height: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .gt-1 { background: linear-gradient(135deg, #2E7D32, #66BB6A); }
+    .gt-2 { background: linear-gradient(135deg, #6D4C41, #A1887F); }
+    .gt-3 { background: linear-gradient(135deg, #00796B, #4DB6AC); }
+    .gt-4 { background: linear-gradient(135deg, #EF6C00, #FFB74D); }
+    .gt-5 { background: linear-gradient(135deg, #1565C0, #64B5F6); }
+    .gt-6 { background: linear-gradient(135deg, #455A64, #90A4AE); }
+
+    .gallery-thumb .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .gallery-caption {
+      padding: 1rem;
+    }
+
+    .gallery-caption h4 {
+      color: var(--green-dark);
+      margin-bottom: 0.25rem;
+      font-size: 1.05rem;
+    }
+
+    .gallery-caption p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--parchment);
+      border: 5px solid var(--wood-dark);
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      background: var(--wood-dark);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* ================= PROCESO DE DESARROLLO (BITÁCORA) ================= */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--white);
+      border-left: 6px solid var(--green-main);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-tag {
+      display: inline-block;
+      background: var(--green-mint);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card h3 {
+      color: var(--green-dark);
+      margin-bottom: 0.45rem;
+      font-size: 1.2rem;
+    }
+
+    /* ================= DEMO Y VIDEO ================= */
+    .media-section {
+      background: linear-gradient(180deg, #E8F5E9 0%, #F5F8F4 100%);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 5px solid var(--wood-dark);
+      box-shadow: var(--shadow-card);
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ================= EQUIPO ================= */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.4rem;
+    }
+
+    .member-card {
+      background: var(--parchment);
+      border: 4px solid var(--wood-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 0.9rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-main), var(--green-light));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      border: 3px solid var(--wood-dark);
+    }
+
+    .member-card h3 {
+      font-size: 1.1rem;
+      color: var(--green-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .member-role {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      background: var(--wood-light);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 0.65rem;
+    }
+
+    .member-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--green-dark);
+      color: #E8F5E9;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 5px solid var(--wood-dark);
+    }
+
+    footer p {
+      max-width: 780px;
+      margin: 0.35rem auto;
+      font-size: 0.92rem;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1023px) {
+      .hero-grid,
+      .about-grid,
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .levels-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--green-dark);
+        padding: 1rem 1.5rem;
+        border-bottom: 4px solid var(--wood-dark);
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .levels-grid,
+      .gallery-grid,
+      .timeline-grid,
+      .team-grid,
+      .controls-grid,
+      .powers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand">
+        <div class="brand-badge">🌱</div>
+        <span class="brand-title">ECO-RUNNER 2D</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#juego">El Juego</a></li>
+          <li><a href="#niveles">Niveles</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#desarrollo">Desarrollo</a></li>
+          <li><a href="#demo-video">Demo y Video</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SECCIÓN INICIO (HERO) -->
+  <section id="inicio" class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-pill">UNAD • Diseño Interactivo (213030) • Grupo 213030_34</span>
+        <h1>ECO-RUNNER <span>2D</span></h1>
+        <p class="hero-tagline">Recoge reciclables y evita la contaminación</p>
+        <p>
+          Portafolio interactivo del videojuego educativo de plataformas en 2D desarrollado en <strong>Godot Engine</strong>. Un proyecto creado bajo metodologías de prototipado ágil, diseño centrado en el usuario (UX/UI) y pruebas de usabilidad para fomentar la conciencia ambiental.
+        </p>
+        <div class="hero-actions">
+          <a href="https://unadvirtualedu-my.sharepoint.com/:f:/g/personal/aalopezlo_unadvirtual_edu_co/IgCOcyN9mDAESbqzUmuhFTEOAZqU_NwvnSK5W8916VtVdoE?e=THjaux" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            🎮 Jugar / Descargar Demo
+          </a>
+          <a href="#demo-video" class="btn btn-secondary">
+            ▶ Ver Video Pitch en Inglés
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">FICHA TÉCNICA DEL PROYECTO</div>
+        <div class="hud-stats">
+          <div class="hud-box">
+            <strong>3 Niveles</strong>
+            <span>Progresión de dificultad</span>
+          </div>
+          <div class="hud-box">
+            <strong>Godot 2D</strong>
+            <span>Motor de desarrollo</span>
+          </div>
+          <div class="hud-box">
+            <strong>4 Poderes</strong>
+            <span>Hielo, escudo, salto y velocidad</span>
+          </div>
+          <div class="hud-box">
+            <strong>UX / UI</strong>
+            <span>Iterado con pruebas reales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN SOBRE EL VIDEOJUEGO -->
+  <section id="juego">
+    <div class="container">
+      <div class="section-header">
+        <h2>Sobre el Videojuego</h2>
+        <p>Conoce la narrativa ecológica, el público objetivo, los controles y las mecánicas interactivas diseñadas para una experiencia fluida y educativa.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="stack-col">
+          <div class="wood-panel">
+            <h3>🌍 Narrativa y Propósito</h3>
+            <p>
+              En <strong>Eco-Runner 2D</strong>, el jugador asume el rol de un guardián ambiental encargado de recuperar materiales reciclables dispersos en ecosistemas afectados por residuos sólidos y emisiones industriales. A medida que avanza por cada escenario, debe limpiar el entorno antes de que se agote el tiempo, evitando contaminantes y enemigos dinámicos.
+            </p>
+          </div>
+
+          <div class="wood-panel">
+            <h3>🎯 Público Objetivo</h3>
+            <p>
+              Dirigido a <strong>estudiantes, jóvenes y público general</strong> interesados en videojuegos casuales de plataformas 2D con curvas de aprendizaje accesibles, retroalimentación visual clara y temáticas de sensibilización ambiental.
+            </p>
+          </div>
+        </div>
+
+        <div class="wood-panel">
+          <h3>🕹️ Controles y Mecánicas de Juego</h3>
+          <div class="controls-grid">
+            <div class="control-item">
+              <span class="keycap">A / D / ◀ ▶</span>
+              <span>Desplazamiento horizontal</span>
+            </div>
+            <div class="control-item">
+              <span class="keycap">ESPACIO / W</span>
+              <span>Salto con detección de suelo</span>
+            </div>
+            <div class="control-item">
+              <span class="keycap">Tecla F</span>
+              <span>Congelar enemigos cercanos</span>
+            </div>
+            <div class="control-item">
+              <span class="keycap">S o E</span>
+              <span>Entrar a túneles secretos</span>
+            </div>
+            <div class="control-item">
+              <span class="keycap">ESC o P</span>
+              <span>Menú de pausa en partida</span>
+            </div>
+            <div class="control-item">
+              <span class="keycap">Checkpoints</span>
+              <span>Puntos de control activos</span>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 1.4rem;">⚡ Poderes Especiales</h3>
+          <div class="powers-grid">
+            <div class="power-badge">
+              <strong>❄️ Congelación</strong>
+              <span>Inmoviliza temporalmente a los enemigos.</span>
+            </div>
+            <div class="power-badge">
+              <strong>🛡️ Escudo Protector</strong>
+              <span>Absorbe un impacto sin perder vidas.</span>
+            </div>
+            <div class="power-badge">
+              <strong>⚡ Supervelocidad</strong>
+              <span>Aumenta la rapidez de desplazamiento.</span>
+            </div>
+            <div class="power-badge">
+              <strong>🦘 Supersalto</strong>
+              <span>Permite alcanzar plataformas elevadas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PROGRESIÓN DE NIVELES -->
+  <section id="niveles" class="levels-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Progresión de Niveles</h2>
+        <p>Selecciona un nivel para resaltar su configuración de dificultad, extensión del escenario y metas de recolección.</p>
+      </div>
+
+      <div class="level-tabs">
+        <button class="tab-btn active" onclick="highlightLevel(1, this)">Nivel 1: Bosque Verde</button>
+        <button class="tab-btn" onclick="highlightLevel(2, this)">Nivel 2: Bosque Contaminado</button>
+        <button class="tab-btn" onclick="highlightLevel(3, this)">Nivel 3: Ciudad Industrial</button>
+      </div>
+
+      <div class="levels-grid">
+        <div class="level-card highlighted" id="card-lvl-1">
+          <div class="level-banner lvl-1">
+            <span>Dificultad Básica</span>
+            <h3>Nivel 1: Bosque Verde</h3>
+          </div>
+          <div class="level-body">
+            <ul>
+              <li><span>Meta de reciclables:</span> <strong>8 objetos</strong></li>
+              <li><span>Tiempo disponible:</span> <strong>180 segundos</strong></li>
+              <li><span>Extensión del mapa:</span> <strong>3700 px</strong></li>
+              <li><span>Obstáculos / Enemigos:</span> <strong>5 / 2</strong></li>
+              <li><span>Puntos de control:</span> <strong>0</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="level-card" id="card-lvl-2">
+          <div class="level-banner lvl-2">
+            <span>Dificultad Intermedia</span>
+            <h3>Nivel 2: Bosque Contaminado</h3>
+          </div>
+          <div class="level-body">
+            <ul>
+              <li><span>Meta de reciclables:</span> <strong>12 objetos</strong></li>
+              <li><span>Tiempo disponible:</span> <strong>150 segundos</strong></li>
+              <li><span>Extensión del mapa:</span> <strong>4900 px</strong></li>
+              <li><span>Obstáculos / Enemigos:</span> <strong>9 / 4</strong></li>
+              <li><span>Puntos de control:</span> <strong>1 checkpoint</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="level-card" id="card-lvl-3">
+          <div class="level-banner lvl-3">
+            <span>Dificultad Avanzada</span>
+            <h3>Nivel 3: Ciudad Industrial</h3>
+          </div>
+          <div class="level-body">
+            <ul>
+              <li><span>Meta de reciclables:</span> <strong>16 objetos</strong></li>
+              <li><span>Tiempo disponible:</span> <strong>120 segundos</strong></li>
+              <li><span>Extensión del mapa:</span> <strong>6100 px</strong></li>
+              <li><span>Obstáculos / Enemigos:</span> <strong>14 / 6</strong></li>
+              <li><span>Puntos de control:</span> <strong>2 checkpoints</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN GALERÍA INTERACTIVA -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <h2>Galería de Interfaces y Gameplay</h2>
+        <p>Haz clic en cada tarjeta para ampliar los detalles de diseño de interfaz (UI) y retroalimentación implementados en la versión mejorada.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openModal('Menú Principal de Eco-Runner 2D', 'Composición visual con identidad ecológica y marcos de madera/vegetación. Oscurece ligeramente el fondo para resaltar los botones de navegación: Jugar, Opciones y Salir.')">
+          <div class="gallery-thumb gt-1">
+            <span class="icon">🌲</span>
+            <strong>Menú Principal</strong>
+          </div>
+          <div class="gallery-caption">
+            <h4>Pantalla de Inicio</h4>
+            <p>Navegación clara con jerarquía visual definida.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('Pantalla Cómo Jugar (C-01)', 'Incorporada tras las pruebas de usabilidad para explicar los controles de movimiento (A/D), salto (Espacio), congelación (F), túneles (S/E) y pausa (ESC/P), reduciendo la carga cognitiva inicial.')">
+          <div class="gallery-thumb gt-2">
+            <span class="icon">📜</span>
+            <strong>Tutorial y Controles</strong>
+          </div>
+          <div class="gallery-caption">
+            <h4>Instrucciones Integradas</h4>
+            <p>Aprendizaje rápido antes de iniciar la partida.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('Rediseño del HUD (C-04)', 'Paneles superiores independientes para corazones de vida, contador de reciclables (0/8), monedas ecológicas, cargas de poderes (F, E, V) y temporizador, más barra inferior de ayuda.')">
+          <div class="gallery-thumb gt-3">
+            <span class="icon">📊</span>
+            <strong>HUD Rediseñado</strong>
+          </div>
+          <div class="gallery-caption">
+            <h4>Visibilidad del Estado</h4>
+            <p>Indicadores alineados y de alto contraste.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('Retroalimentación Inmediata (C-03)', 'Mensajes flotantes (+1 reciclable, -1 vida), efectos sonoros y parpadeo temporal de transparencia en el avatar al recibir daño para comunicar consecuencias al instante.')">
+          <div class="gallery-thumb gt-4">
+            <span class="icon">✨</span>
+            <strong>Feedback Audiovisual</strong>
+          </div>
+          <div class="gallery-caption">
+            <h4>Respuesta del Sistema</h4>
+            <p>Confirmación visual al recolectar o recibir daño.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('Mecánicas Especiales y Túneles', 'Uso de monedas ecológicas, habilidad de congelación de enemigos con tecla F y pasadizos subterráneos (teclas S o E) que desbloquean rutas alternativas.')">
+          <div class="gallery-thumb gt-5">
+            <span class="icon">❄️</span>
+            <strong>Poderes y Rutas</strong>
+          </div>
+          <div class="gallery-caption">
+            <h4>Exploración Estratégica</h4>
+            <p>Interacción dinámica con el entorno 2D.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('Menú de Pausa y Cierre de Nivel (C-02)', 'Control total del jugador mediante pausa (Continuar, Reiniciar, Menú Principal) y pantallas de retroalimentación al superar cada nivel o finalizar la partida.')">
+          <div class="gallery-thumb gt-6">
+            <span class="icon">⏸️</span>
+            <strong>Control de Partida</strong>
+          </div>
+          <div class="gallery-caption">
+            <h4>Pausa y Resultados</h4>
+            <p>Libertad y control del usuario durante el juego.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PROCESO DE DESARROLLO (BITÁCORA) -->
+  <section id="desarrollo">
+    <div class="container">
+      <div class="section-header">
+        <h2>Proceso Iterativo de Desarrollo</h2>
+        <p>Evolución metodológica de Eco-Runner 2D desde el análisis conceptual hasta la validación web.</p>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="step-card">
+          <span class="step-tag">FASE 1 • TAREA 1 Y 2</span>
+          <h3>Prototipo Inicial y Evaluación de Usabilidad</h3>
+          <p>
+            Diseño de mecánicas base en Godot y pruebas con usuarios reales que detectaron oportunidades de mejora en visibilidad de controles, alineación del HUD, físicas de salto y contraste figura-fondo.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-tag">FASE 2 • TAREA 3 (ITERACIÓN)</span>
+          <h3>Bitácora de Mejoras (C-01 a C-07)</h3>
+          <p>
+            Implementación de pantalla de instrucciones, menú de pausa, paneles independientes en el HUD, físicas de gravedad consistentes, diferenciación visual de ítems y ampliación a tres niveles progresivos.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-tag">FASE 3 • REFERENTE INTERNACIONAL</span>
+          <h3>Transferencia de Principios de <em>Celeste</em></h3>
+          <p>
+            Adaptación de soluciones del videojuego <em>Celeste</em> (Maddy Makes Games, 2018): comunicación clara del estado del personaje, recuperación rápida mediante checkpoints y curva progresiva de dificultad.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-tag">FASE 4 • TAREA 4 (PORTAFOLIO WEB)</span>
+          <h3>Arquitectura UX/UI y Sitio Responsivo</h3>
+          <p>
+            Síntesis conceptual mediante mapa mental UX/UI, estructuración bajo los planos de Garrett, navegación intuitiva tipo Krug y despliegue responsivo adaptable a móviles y escritorio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DEMO Y VIDEO EN INGLÉS -->
+  <section id="demo-video" class="media-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Demo Jugable y Presentación en Inglés</h2>
+        <p>Explora la presentación audiovisual internacional del proyecto y descarga la versión ejecutable desarrollada en Godot.</p>
+      </div>
+
+      <div class="media-grid">
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/6qgQ0TqCMkg"
+            title="Eco-Runner 2D - Presentación Grupal en Inglés"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="wood-panel">
+          <h3>🚀 Prueba Eco-Runner 2D</h3>
+          <p style="margin-bottom: 1rem;">
+            Accede al paquete completo de la <strong>demo jugable mejorada</strong> con los 3 niveles operativos, mejoras de HUD y mecánicas especiales desarrolladas por el Grupo 213030_34.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.4rem;">
+            <strong>Requisitos:</strong> Windows / Ejecutable Godot • Controles mediante teclado.
+          </p>
+          <a href="https://unadvirtualedu-my.sharepoint.com/:f:/g/personal/aalopezlo_unadvirtual_edu_co/IgCOcyN9mDAESbqzUmuhFTEOAZqU_NwvnSK5W8916VtVdoE?e=THjaux" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+            ⬇️ Descargar Demo en SharePoint UNAD
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN EQUIPO DE DESARROLLO -->
+  <section id="equipo">
+    <div class="container">
+      <div class="section-header">
+        <h2>Equipo de Desarrollo</h2>
+        <p>Estudiantes de Ingeniería Multimedia • Curso Diseño Interactivo (213030) • Grupo 213030_34</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="member-card">
+          <div class="avatar">AT</div>
+          <h3>Adiela Tumbajoy Ortiz</h3>
+          <span class="member-role">UX & Usabilidad</span>
+          <p>Diseño de experiencia de usuario, documentación de bitácora iterativa y pruebas de usabilidad.</p>
+        </div>
+
+        <div class="member-card">
+          <div class="avatar">AL</div>
+          <h3>Alba Alexandra López Losada</h3>
+          <span class="member-role">Arquitectura & Gestión</span>
+          <p>Arquitectura de información, gestión de entregables, repositorio y presentación audiovisual.</p>
+        </div>
+
+        <div class="member-card">
+          <div class="avatar">JD</div>
+          <h3>Juan José Duque Bermúdez</h3>
+          <span class="member-role">Desarrollo Godot & Web</span>
+          <p>Programación de mecánicas, físicas 2D, interfaz web responsiva y validación técnica.</p>
+        </div>
+
+        <div class="member-card">
+          <div class="avatar">TS</div>
+          <h3>Taylor Gayle Sterling López</h3>
+          <span class="member-role">Diseño Visual & Referentes</span>
+          <p>Identidad gráfica, análisis del referente internacional y curaduría de recursos multimedia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p><strong>Eco-Runner 2D</strong> — Portafolio Interactivo del Proyecto Multimedia</p>
+    <p>Universidad Nacional Abierta y a Distancia (UNAD) • Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI)</p>
+    <p>Curso: Diseño Interactivo (213030) • Grupo: 213030_34 • Director de curso: Andrwis Giovanni De Los Ríos Lentino • 2026</p>
+  </footer>
+
+  <!-- MODAL DE GALERÍA -->
+  <div class="modal" id="galleryModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="forceCloseModal()" aria-label="Cerrar">✕</button>
+      <h3 id="modalTitle" style="color: var(--green-dark); font-size: 1.5rem; margin-bottom: 0.75rem;"></h3>
+      <p id="modalDesc" style="color: var(--text-dark); font-size: 1rem;"></p>
+    </div>
+  </div>
+
+  <script>
+    // Menú hamburguesa móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('show');
+    });
+
+    document.querySelectorAll('#navMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('show');
+      });
+    });
+
+    // Selector interactivo de niveles
+    function highlightLevel(lvl, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.level-card').forEach(card => card.classList.remove('highlighted'));
+      document.getElementById('card-lvl-' + lvl).classList.add('highlighted');
+    }
+
+    // Lightbox modal de galería
+    const modal = document.getElementById('galleryModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    function openModal(title, desc) {
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modal.classList.add('open');
+    }
+
+    function forceCloseModal() {
+      modal.classList.remove('open');
+    }
+
+    function closeModal(event) {
+      if (event.target === modal) {
+        forceCloseModal();
+      }
+    }
+  </script>
+</body>
+</html>
